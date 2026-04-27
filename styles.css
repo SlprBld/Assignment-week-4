@@ -1,0 +1,135 @@
+/* CSS Variables */
+:root {
+    --main-color: #1e1e2f;
+    --accent-color: #ffd700;
+    --background-color: #f4f4f4;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Layout */
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background-color);
+    display: grid;
+    grid-template-areas:
+        "header header"
+        "main aside"
+        "footer footer";
+    grid-template-columns: 3fr 1fr;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Header */
+header {
+    grid-area: header;
+    background-color: var(--main-color);
+    color: var(--accent-color);
+    padding: 20px;
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Navigation */
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+nav a {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: white;
+}
+
+/* Main */
+main {
+    grid-area: main;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Sections */
+section {
+    margin-bottom: 30px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Card Layout */
+.card-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Cards */
+article {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    width: 200px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+article:hover {
+    transform: translateY(-8px);
+}
+
+/* Card Images */
+article img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: 2px solid var(--accent-color);
+}
+
+/* Aside */
+aside {
+    grid-area: aside;
+    background: #ddd;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Footer */
+footer {
+    grid-area: footer;
+    background: var(--main-color);
+    color: var(--accent-color);
+    text-align: center;
+    padding: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        grid-template-areas:
+            "header"
+            "main"
+            "aside"
+            "footer";
+        grid-template-columns: 1fr;
+    }
+}
